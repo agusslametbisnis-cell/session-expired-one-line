@@ -25,6 +25,7 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 199, f"entry is {len(ENTRY)} chars"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    assert "http" not in ENTRY.lower(), "no links allowed"
     out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
